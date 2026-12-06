@@ -1,1 +1,25 @@
+# Claude Code / AI agent files
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.mcp.json
+
+# OS metadata (can leak local paths, download sources)
 **/.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+*Zone.Identifier
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*~
