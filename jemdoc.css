@@ -2,26 +2,34 @@
    Runzhou Tao — homepage stylesheet
 
    Styled after the VQC Lab site (vqc.cs.umd.edu): ink on paper, one indigo
-   signal colour, hairline rules, Geist + Geist Mono. Dark mode follows the
+   signal colour, hairline rules, Open Sans + Geist Mono. Dark mode follows the
    system preference. The HTML keeps its jemdoc table layout; the table is
    turned into a flex row here.
    ========================================================================== */
 
-/* ---------- Fonts (OFL, see fonts/OFL-geist.txt) ---------- */
+/* ---------- Fonts ----------
+   Open Sans for text (Apache 2.0, fonts/LICENSE.txt): 400, 600, 700 only.
+   Geist Mono for the small labels (OFL, fonts/OFL-geist.txt). */
 @font-face {
-	font-family: "Geist";
+	font-family: "Open Sans";
 	font-style: normal;
-	font-weight: 300 700;
+	font-weight: 400;
 	font-display: swap;
-	src: url("fonts/geist.woff2") format("woff2");
+	src: local("Open Sans Regular"), local("OpenSans-Regular"), url("fonts/OpenSans-Regular.ttf") format("truetype");
 }
 @font-face {
-	font-family: "Geist";
+	font-family: "Open Sans";
 	font-style: normal;
-	font-weight: 300 700;
+	font-weight: 600;
 	font-display: swap;
-	src: url("fonts/geist-latin-ext.woff2") format("woff2");
-	unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+	src: local("Open Sans SemiBold"), local("OpenSans-SemiBold"), url("fonts/OpenSans-SemiBold.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Open Sans";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: local("Open Sans Bold"), local("OpenSans-Bold"), url("fonts/OpenSans-Bold.ttf") format("truetype");
 }
 @font-face {
 	font-family: "Geist Mono";
@@ -51,8 +59,13 @@
 	/* Used by the inline style on award labels in the HTML. */
 	--highlight-color: var(--award);
 
-	--f-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+	--f-sans: "Open Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif;
 	--f-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	/* Type scale: three sizes only (page title, text, mono labels). */
+	--fs-xl: clamp(2.2rem, 4.2vw, 3.2rem);
+	--fs-md: 1rem;
+	--fs-sm: 0.75rem;
 
 	--gutter: clamp(20px, 4vw, 56px);
 	--ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -83,7 +96,7 @@ body {
 	margin: 0;
 	background: var(--paper);
 	color: var(--ink);
-	font: 400 1rem/1.6 var(--f-sans);
+	font: 400 var(--fs-md)/1.6 var(--f-sans);
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	text-rendering: optimizeLegibility;
@@ -114,7 +127,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 tt, code {
 	font-family: var(--f-mono);
-	font-size: 0.9em;
+	font-size: inherit;
 	background: none;
 }
 
@@ -153,10 +166,9 @@ table#tlayout tr { display: flex; align-items: flex-start; }
 /* ---------- Sidebar ---------- */
 div.menu-category {
 	margin-bottom: 32px;
-	font-size: 1.2rem;
-	font-weight: 500;
+	font-size: var(--fs-md);
+	font-weight: 600;
 	line-height: 1.2;
-	letter-spacing: -0.02em;
 	color: var(--ink);
 }
 
@@ -169,7 +181,7 @@ div.menu-item > a:only-child {
 	display: inline-block;
 	padding: 4px 0;
 	margin: 2px 0;
-	font-size: 0.95rem;
+	font-size: var(--fs-md);
 	color: var(--ink-2);
 	text-decoration: none;
 	border-bottom: 1px solid transparent;
@@ -177,7 +189,7 @@ div.menu-item > a:only-child {
 div.menu-item > a:only-child::before {
 	content: counter(nav, decimal-leading-zero);
 	margin-right: 6px;
-	font: 450 0.62rem/1 var(--f-mono);
+	font: 450 var(--fs-sm)/1 var(--f-mono);
 	letter-spacing: 0.02em;
 	vertical-align: 0.5em;
 	color: var(--ink-3);
@@ -192,13 +204,13 @@ div.menu-item:last-child {
 	margin-top: 28px;
 	padding-top: 20px;
 	border-top: 1px solid var(--line);
-	font-size: 1.05rem;
+	font-size: var(--fs-md);
 }
 div.menu-item:last-child a { color: var(--ink-2); text-decoration: none; }
 div.menu-item:last-child a:hover { color: var(--accent); }
 div.menu-item:last-child span {
 	margin-left: 2px;
-	font: 450 0.68rem/1 var(--f-mono) !important;
+	font: 450 var(--fs-sm)/1 var(--f-mono);
 	letter-spacing: 0.02em;
 	color: var(--ink-3);
 }
@@ -206,7 +218,7 @@ div.menu-item:last-child span {
 /* ---------- Headings ---------- */
 h1, h2, h3 {
 	margin: 0;
-	font-weight: 500;
+	font-weight: 600;
 	text-wrap: balance;
 	color: var(--ink);
 	border: 0;
@@ -214,9 +226,9 @@ h1, h2, h3 {
 
 h1 {
 	margin-bottom: 32px;
-	font-size: clamp(2.2rem, 4.2vw, 3.4rem);
-	line-height: 1.04;
-	letter-spacing: -0.045em;
+	font-size: var(--fs-xl);
+	line-height: 1.1;
+	letter-spacing: -0.025em;
 }
 
 /* Section labels, as on the lab site: [01] TEACHING over a hairline. */
@@ -228,7 +240,7 @@ h2 {
 	margin: 64px 0 4px;
 	padding-top: 18px;
 	border-top: 1px solid var(--line);
-	font: 450 0.75rem/1.4 var(--f-mono);
+	font: 450 var(--fs-sm)/1.4 var(--f-mono);
 	letter-spacing: 0.02em;
 	text-transform: uppercase;
 	color: var(--ink-3);
@@ -242,8 +254,7 @@ h2::before {
 }
 
 h1 + p, h1 + p + p {
-	font-size: 1.1rem;
-	line-height: 1.55;
+	line-height: 1.65;
 	color: var(--ink-2);
 	max-width: 62ch;
 }
@@ -258,7 +269,7 @@ h1 + p, h1 + p + p {
 .publications-list > li > br { display: none; }
 .publications-list li p {
 	margin: 0;
-	font-size: 0.97rem;
+	font-size: var(--fs-md);
 	line-height: 1.6;
 	color: var(--ink-2);
 }
@@ -266,11 +277,8 @@ h1 + p, h1 + p + p {
 /* Paper title */
 .publications-list li p > b:first-child {
 	display: inline-block;
-	margin-bottom: 4px;
-	font-size: 1.15rem;
-	font-weight: 500;
-	line-height: 1.3;
-	letter-spacing: -0.02em;
+	margin-bottom: 2px;
+	font-weight: 600;
 	color: var(--ink);
 }
 
@@ -283,7 +291,7 @@ h1 + p, h1 + p + p {
 
 /* Venue and semester labels */
 .publications-list span[title] {
-	font: 450 0.78rem/1.4 var(--f-mono);
+	font: 450 var(--fs-sm)/1.4 var(--f-mono);
 	letter-spacing: 0.02em;
 	color: var(--ink-3);
 }
@@ -301,13 +309,13 @@ h1 + p, h1 + p + p {
 	padding: 4px 9px;
 	border-radius: 999px;
 	background: var(--award-soft);
-	font: 500 0.66rem/1 var(--f-mono);
+	font: 500 var(--fs-sm)/1 var(--f-mono);
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
 	vertical-align: 0.1em;
 	white-space: nowrap;
 }
-.publications-list b[style]::before { content: "★"; font-size: 1.05em; }
+.publications-list b[style]::before { content: "★"; }
 
 /* Mono pill links: paper, code, video... */
 a.pub-link {
@@ -319,7 +327,7 @@ a.pub-link {
 	border: 1px solid var(--line-2);
 	border-radius: 999px;
 	background: none;
-	font: 450 0.68rem/1 var(--f-mono);
+	font: 450 var(--fs-sm)/1 var(--f-mono);
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
 	text-decoration: none;
@@ -331,7 +339,7 @@ a.pub-link:hover, a.pub-link:focus-visible {
 	background: var(--accent);
 	border-color: var(--accent);
 }
-a.pub-link i { font-size: 0.95em; color: inherit; }
+a.pub-link i { color: inherit; }
 
 a.coauthor { color: inherit; font-weight: inherit; }
 a.coauthor:hover { color: var(--accent); }
@@ -356,8 +364,8 @@ a.coauthor:hover { color: var(--accent); }
 	padding: 6px 15px;
 	border: 1px solid var(--line-2);
 	border-radius: 999px;
-	font-size: 0.88rem;
-	font-weight: 450;
+	font-size: var(--fs-md);
+	font-weight: 400;
 	color: var(--ink-2);
 	cursor: pointer;
 	user-select: none;
