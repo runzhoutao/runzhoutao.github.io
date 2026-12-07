@@ -160,7 +160,6 @@ table#tlayout tr { display: flex; align-items: flex-start; }
 	max-width: 880px;
 	padding: 64px var(--gutter) 112px clamp(32px, 5vw, 72px);
 	text-align: left;
-	counter-reset: sec;
 }
 
 /* ---------- Sidebar ---------- */
@@ -172,12 +171,10 @@ div.menu-category {
 	color: var(--ink);
 }
 
-#layout-menu { counter-reset: nav; }
 div.menu-item { line-height: 1.5; color: var(--ink-3); }
 
-/* Nav links (one link per item) get the lab's numbered style: ⁰¹ About Me */
+/* Nav links (one link per item); the current page is underlined. */
 div.menu-item > a:only-child {
-	counter-increment: nav;
 	display: inline-block;
 	padding: 4px 0;
 	margin: 2px 0;
@@ -186,18 +183,8 @@ div.menu-item > a:only-child {
 	text-decoration: none;
 	border-bottom: 1px solid transparent;
 }
-div.menu-item > a:only-child::before {
-	content: counter(nav, decimal-leading-zero);
-	margin-right: 6px;
-	font: 450 var(--fs-sm)/1 var(--f-mono);
-	letter-spacing: 0.02em;
-	vertical-align: 0.5em;
-	color: var(--ink-3);
-	transition: color 0.3s;
-}
 div.menu-item > a:only-child:hover { color: var(--ink); }
 #layout-menu a.current { color: var(--ink); border-bottom-color: var(--ink); }
-#layout-menu a.current::before { color: var(--accent); }
 
 /* The CV / Scholar / DBLP / ORCID row. */
 div.menu-item:last-child {
@@ -231,12 +218,8 @@ h1 {
 	letter-spacing: -0.025em;
 }
 
-/* Section labels, as on the lab site: [01] TEACHING over a hairline. */
+/* Section labels: mono caps over a hairline, e.g. TEACHING. */
 h2 {
-	counter-increment: sec;
-	display: flex;
-	align-items: center;
-	gap: 12px;
 	margin: 64px 0 4px;
 	padding-top: 18px;
 	border-top: 1px solid var(--line);
@@ -244,13 +227,6 @@ h2 {
 	letter-spacing: 0.02em;
 	text-transform: uppercase;
 	color: var(--ink-3);
-}
-h2::before {
-	content: counter(sec, decimal-leading-zero);
-	padding: 2px 6px;
-	border: 1px solid var(--line-2);
-	color: var(--ink-2);
-	font-variant-numeric: tabular-nums;
 }
 
 h1 + p, h1 + p + p {
@@ -347,6 +323,45 @@ a.coauthor:hover { color: var(--accent); }
 /* Contact */
 .publications-list i.fas { margin-right: 6px; color: var(--ink-3); }
 .contact-dot { margin: 0 10px; color: var(--ink-3); }
+
+/* ---------- News: date column + text; older items in a native <details> ---------- */
+.news-list { margin: 0; padding: 0; }
+.news-list > li {
+	display: grid;
+	grid-template-columns: 6.5em minmax(0, 1fr);
+	column-gap: 16px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--line);
+}
+.news-list > li:last-child { border-bottom: 0; }
+.news-date {
+	font: 450 var(--fs-sm)/1.6rem var(--f-mono);   /* line box matches the text's first line */
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--ink-3);
+	white-space: nowrap;
+}
+.news-list p { margin: 0; color: var(--ink-2); }
+.news-list sup { line-height: 0; }
+
+details.news-more { border-top: 1px solid var(--line); }
+details.news-more > summary {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 14px 0 12px;
+	font: 450 var(--fs-sm)/1.4 var(--f-mono);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--ink-2);
+	cursor: pointer;
+	list-style: none;
+	transition: color 0.3s;
+}
+details.news-more > summary::-webkit-details-marker { display: none; }
+details.news-more > summary::after { content: "+"; }
+details.news-more[open] > summary::after { content: "−"; }
+details.news-more > summary:hover { color: var(--accent); }
 
 /* ---------- Publication topic tabs (CSS only) ---------- */
 .tabset > input[type="radio"] {
