@@ -171,6 +171,15 @@ div.menu-category {
 	color: var(--ink);
 }
 
+div.menu-category .name-zh {
+	display: block;
+	margin-top: 4px;
+	font-size: var(--fs-sm);
+	font-weight: 400;
+	letter-spacing: 0.08em;
+	color: var(--ink-3);
+}
+
 div.menu-item { line-height: 1.5; color: var(--ink-3); }
 
 /* Nav links (one link per item); the current page is underlined. */
@@ -229,7 +238,7 @@ h2 {
 	color: var(--ink-3);
 }
 
-h1 + p, h1 + p + p {
+#layout-content > p {
 	line-height: 1.65;
 	color: var(--ink-2);
 	max-width: 62ch;
@@ -265,9 +274,25 @@ h1 + p, h1 + p + p {
 	color: var(--ink);
 }
 
+/* Venue label, award badge and link pills share one box model so they sit
+   on the same centre line: 24px tall, vertical-align: middle, equal
+   top/bottom margins. */
+.publications-list span[title],
+.publications-list b[style],
+a.pub-link {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: 24px;
+	margin-block: 3px;
+	vertical-align: middle;
+	line-height: 1;
+	white-space: nowrap;
+}
+
 /* Venue and semester labels */
 .publications-list span[title] {
-	font: 450 var(--fs-sm)/1.4 var(--f-mono);
+	font: 450 var(--fs-sm)/1 var(--f-mono);
 	letter-spacing: 0.02em;
 	color: var(--ink-3);
 }
@@ -278,28 +303,23 @@ h1 + p, h1 + p + p {
 
 /* Award badge (inline style sets only the colour) */
 .publications-list b[style] {
-	display: inline-flex;
-	align-items: center;
 	gap: 6px;
-	margin-left: 6px;
-	padding: 4px 9px;
+	margin-inline: 6px 0;
+	padding: 0 10px;
+	border: 1px solid transparent;
 	border-radius: 999px;
 	background: var(--award-soft);
 	font: 500 var(--fs-sm)/1 var(--f-mono);
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
-	vertical-align: 0.1em;
-	white-space: nowrap;
 }
 .publications-list b[style]::before { content: "★"; }
 
 /* Mono pill links: paper, code, video... */
 a.pub-link {
-	display: inline-flex;
-	align-items: center;
 	gap: 0.45em;
-	margin: 6px 4px 0 0;
-	padding: 5px 11px;
+	margin-inline: 0 4px;
+	padding: 0 11px;
 	border: 1px solid var(--line-2);
 	border-radius: 999px;
 	background: none;
@@ -308,7 +328,6 @@ a.pub-link {
 	text-transform: uppercase;
 	text-decoration: none;
 	color: var(--ink-2);
-	vertical-align: middle;
 }
 a.pub-link:hover, a.pub-link:focus-visible {
 	color: var(--on-accent);
