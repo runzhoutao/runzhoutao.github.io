@@ -1,601 +1,403 @@
-/* Default css file for jemdoc. */
+/* ==========================================================================
+   Runzhou Tao — homepage stylesheet
 
-/* Open Sans */
+   Styled after the VQC Lab site (vqc.cs.umd.edu): ink on paper, one indigo
+   signal colour, hairline rules, Geist + Geist Mono. Dark mode follows the
+   system preference. The HTML keeps its jemdoc table layout; the table is
+   turned into a flex row here.
+   ========================================================================== */
 
+/* ---------- Fonts (OFL, see fonts/OFL-geist.txt) ---------- */
 @font-face {
-	font-family: 'Open Sans';
+	font-family: "Geist";
 	font-style: normal;
-	font-weight: 400;
-	src: local('Open Sans Regular'), local('OpenSans-Regular'), url(./fonts/OpenSans-Regular.ttf) format('truetype');
+	font-weight: 300 700;
+	font-display: swap;
+	src: url("fonts/geist.woff2") format("woff2");
+}
+@font-face {
+	font-family: "Geist";
+	font-style: normal;
+	font-weight: 300 700;
+	font-display: swap;
+	src: url("fonts/geist-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "Geist Mono";
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url("fonts/geist-mono.woff2") format("woff2");
 }
 
-@font-face {
-	font-family: 'Open Sans';
-	font-style: normal;
-	font-weight: 700;
-	src: local('Open Sans Bold'), local('OpenSans-Bold'), url(./fonts/OpenSans-Bold.ttf) format('truetype');
-}
-
-/* main */
-
+/* ---------- Tokens ---------- */
 :root {
-    --primary-color: #1a237e;      /* Deep blue for quantum theme */
-    --secondary-color: #3949ab;    /* Lighter blue */
-    --accent-color: #00bcd4;       /* Cyan for quantum/tech feel */
-    --highlight-color: #ff6f00;    /* Orange for awards/highlights */
-    --text-color: #212121;         /* Dark gray for text */
-    --text-light: #757575;         /* Light gray for secondary text */
-    --background: #fafafa;         /* Very light gray background */
-    --surface: #ffffff;            /* White for cards/surfaces */
-    --border-color: #e0e0e0;       /* Light border */
-    --shadow: rgba(0, 0, 0, 0.1);  /* Subtle shadow */
+	color-scheme: light dark;
+
+	--paper: #f3f2ee;
+	--surface: #faf9f6;
+	--ink: #0d0e11;
+	--ink-2: #43454d;
+	--ink-3: #63656d;
+	--line: rgb(13 14 17 / 0.11);
+	--line-2: rgb(13 14 17 / 0.24);
+	--accent: #3a2cff;
+	--on-accent: #ffffff;
+	--award: #8a5300;
+	--award-soft: rgb(176 106 0 / 0.1);
+	--selection: rgb(58 44 255 / 0.18);
+
+	/* Used by the inline style on award labels in the HTML. */
+	--highlight-color: var(--award);
+
+	--f-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+	--f-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	--gutter: clamp(20px, 4vw, 56px);
+	--ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--paper: #0b0c0f;
+		--surface: #111216;
+		--ink: #ecebe6;
+		--ink-2: #b4b3ae;
+		--ink-3: #8a8a90;
+		--line: rgb(236 235 230 / 0.1);
+		--line-2: rgb(236 235 230 / 0.24);
+		--accent: #a29bff;
+		--on-accent: #0b0c0f;
+		--award: #f0b44c;
+		--award-soft: rgb(240 180 76 / 0.12);
+		--selection: rgb(162 155 255 / 0.32);
+	}
 }
 
-.box {
-    border: 1px solid var(--accent-color);
-    padding: 20px;
-    margin: 25px 0;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #e3f2fd 0%, #f0f8ff 100%);
-    box-shadow: 0 2px 8px var(--shadow);
-    border-left: 4px solid var(--accent-color);
-}
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
 
-.inside-box {
-    margin-bottom: 0;
-}
-
-table#tlayout {
-	border: none;
-	border-collapse: separate;
-	background: var(--surface);
-	text-align: center;
-	margin-left: auto;
-	margin-right: auto;
-	min-height: 1100px;
-	max-width: 1100px;
-	box-shadow: 0 4px 20px var(--shadow);
-	border-radius: 12px;
-	overflow: hidden;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
-	background: var(--background);
-	font-family: "Open Sans", sans-serif;
-	color: var(--text-color);
-	line-height: 1.7;
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font: 400 1rem/1.6 var(--f-sans);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
 }
+
+::selection { background: var(--selection); }
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+p { margin: 0 0 0.9em; text-wrap: pretty; }
+ul { margin: 0; padding: 0; list-style: none; }
+img { border: 0; }
+
+/* Body-copy links: underlined with a hairline, accent on hover. */
+a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+	text-decoration-color: var(--line-2);
+	transition: color 0.3s, text-decoration-color 0.3s, background-color 0.3s, border-color 0.3s;
+}
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+tt, code {
+	font-family: var(--f-mono);
+	font-size: 0.9em;
+	background: none;
+}
+
+/* ---------- Layout: the jemdoc table as a flex row ---------- */
+table#tlayout,
+table#tlayout > tbody { display: block; border: 0; }
+table#tlayout {
+	max-width: 1200px;
+	margin: 0 auto;
+	border-collapse: collapse;
+}
+table#tlayout tr { display: flex; align-items: flex-start; }
 
 #layout-menu {
-	border: none;
-	padding-top: 4em;
-	font-size: 17px;
-	width: 230px;
-	white-space: nowrap;
-	text-align: right;
-	vertical-align: top;
-	line-height: 1.6em;
-	position: fixed;
-	height: 100vh;
+	display: block;
+	position: sticky;
 	top: 0;
-	background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-}
-
-#layout-menu td {
-	background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-	vertical-align: top;
+	flex: 0 0 248px;
+	min-height: 100vh;
+	padding: 64px 32px 32px var(--gutter);
+	border-right: 1px solid var(--line);
+	text-align: left;
+	white-space: nowrap;
 }
 
 #layout-content {
-	padding-top: 4em;
-	padding-left: 280px;
-	padding-right: 1em;
-	border: none;
-	background: white;
+	display: block;
+	flex: 1 1 auto;
+	min-width: 0;
+	max-width: 880px;
+	padding: 64px var(--gutter) 112px clamp(32px, 5vw, 72px);
 	text-align: left;
-	vertical-align: top;
-	min-width: 900px;
-	margin-left: 0;
+	counter-reset: sec;
 }
 
-#layout-menu a {
-	line-height: 1.5em;
-	margin-left: 0.5em;
-}
-
-tt {
-	background: #ffffdd;
-}
-
-pre,
-tt {
-	font-size: 90%;
-	font-family: monaco, monospace;
-}
-
-a,
-a>tt {
-	color: var(--secondary-color);
-	text-decoration: none;
-	transition: color 0.3s ease;
-}
-
-a.coauthor {
-	color: var(--text-color);
-	font-weight: 500;
-}
-
-a:hover {
-	color: var(--accent-color);
-	border-bottom: 1px solid var(--accent-color);
-}
-
-#layout-menu a.current:link,
-#layout-menu a.current:visited {
-	color: var(--accent-color);
-	border-bottom: 2px solid var(--accent-color);
-	font-weight: 600;
-}
-
-#layout-menu a:link,
-#layout-menu a:visited,
-#layout-menu a:hover {
-	color: rgba(255, 255, 255, 0.9);
-	text-decoration: none;
-	transition: color 0.3s ease;
-}
-
-#layout-menu a:hover {
-	color: var(--accent-color) !important;
-	text-decoration: none;
-}
-
+/* ---------- Sidebar ---------- */
 div.menu-category {
-	border-bottom: 2px solid var(--accent-color);
-	margin-top: 0.8em;
-	padding-top: 0.5em;
-	padding-bottom: 0.4em;
-	font-weight: bold;
-	font-size: 20px;
-	color: white;
-	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+	margin-bottom: 32px;
+	font-size: 1.2rem;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	color: var(--ink);
 }
 
-div.menu-item {
-	padding-left: 20px;
-	text-indent: -5px;
-	line-height: 1.6;
+#layout-menu { counter-reset: nav; }
+div.menu-item { line-height: 1.5; color: var(--ink-3); }
+
+/* Nav links (one link per item) get the lab's numbered style: ⁰¹ About Me */
+div.menu-item > a:only-child {
+	counter-increment: nav;
+	display: inline-block;
+	padding: 4px 0;
+	margin: 2px 0;
+	font-size: 0.95rem;
+	color: var(--ink-2);
+	text-decoration: none;
+	border-bottom: 1px solid transparent;
+}
+div.menu-item > a:only-child::before {
+	content: counter(nav, decimal-leading-zero);
+	margin-right: 6px;
+	font: 450 0.62rem/1 var(--f-mono);
+	letter-spacing: 0.02em;
+	vertical-align: 0.5em;
+	color: var(--ink-3);
+	transition: color 0.3s;
+}
+div.menu-item > a:only-child:hover { color: var(--ink); }
+#layout-menu a.current { color: var(--ink); border-bottom-color: var(--ink); }
+#layout-menu a.current::before { color: var(--accent); }
+
+/* The CV / Scholar / DBLP / ORCID row. */
+div.menu-item:last-child {
+	margin-top: 28px;
+	padding-top: 20px;
+	border-top: 1px solid var(--line);
+	font-size: 1.05rem;
+}
+div.menu-item:last-child a { color: var(--ink-2); text-decoration: none; }
+div.menu-item:last-child a:hover { color: var(--accent); }
+div.menu-item:last-child span {
+	margin-left: 2px;
+	font: 450 0.68rem/1 var(--f-mono) !important;
+	letter-spacing: 0.02em;
+	color: var(--ink-3);
 }
 
-div#toptitle {
-	padding-bottom: 0.2em;
-	margin-bottom: 1.5em;
-	border-bottom: 3px double gray;
-}
-
-/* Reduce space if we begin the page with a title. */
-div#toptitle+h2,
-div#toptitle+h3 {
-	margin-top: -0.7em;
-}
-
-div#subtitle {
-	margin-top: 0.0em;
-	margin-bottom: 0.0em;
-	padding-top: 0em;
-	padding-bottom: 0.1em;
-}
-
-em {
-	font-style: italic;
-}
-
-strong {
-	font-weight: bold;
-}
-
-
-h1,
-h2,
-h3 {
-	color: var(--primary-color);
-	margin-top: 0.7em;
-	margin-bottom: 0.4em;
-	padding-bottom: 0.1em;
-	line-height: 1.3;
-	padding-top: 0.5em;
-	border-bottom: 2px solid var(--accent-color);
-	font-weight: 600;
+/* ---------- Headings ---------- */
+h1, h2, h3 {
+	margin: 0;
+	font-weight: 500;
+	text-wrap: balance;
+	color: var(--ink);
+	border: 0;
 }
 
 h1 {
-	font-size: 165%;
-	padding-bottom: 0.6em;
+	margin-bottom: 32px;
+	font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+	line-height: 1.04;
+	letter-spacing: -0.045em;
 }
 
+/* Section labels, as on the lab site: [01] TEACHING over a hairline. */
 h2 {
-	padding-top: 0.8em;
-	font-size: 125%;
+	counter-increment: sec;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 64px 0 4px;
+	padding-top: 18px;
+	border-top: 1px solid var(--line);
+	font: 450 0.75rem/1.4 var(--f-mono);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--ink-3);
+}
+h2::before {
+	content: counter(sec, decimal-leading-zero);
+	padding: 2px 6px;
+	border: 1px solid var(--line-2);
+	color: var(--ink-2);
+	font-variant-numeric: tabular-nums;
 }
 
-h2+h3 {
-	padding-top: 0.2em;
+h1 + p, h1 + p + p {
+	font-size: 1.1rem;
+	line-height: 1.55;
+	color: var(--ink-2);
+	max-width: 62ch;
 }
 
-h3 {
-	font-size: 110%;
-	border-bottom: none;
+/* ---------- Lists: teaching, publications, contact ---------- */
+.publications-list { margin: 0; padding: 0; background: none; }
+.publications-list > li {
+	padding: 20px 0;
+	border-bottom: 1px solid var(--line);
 }
-
-p {
-	margin-top: 0.0em;
-	margin-bottom: 0.8em;
-	padding: 0;
-	line-height: 1.6;
-	font-size: 15px;
-}
-
-pre {
-	padding: 0;
+.publications-list > li:last-child { border-bottom: 0; }
+.publications-list > li > br { display: none; }
+.publications-list li p {
 	margin: 0;
+	font-size: 0.97rem;
+	line-height: 1.6;
+	color: var(--ink-2);
 }
 
-div#footer {
-	font-size: small;
-	border-top: 1px solid #c0c0c0;
-	padding-top: 0.1em;
-	margin-top: 4.0em;
-	color: #c0c0c0;
+/* Paper title */
+.publications-list li p > b:first-child {
+	display: inline-block;
+	margin-bottom: 4px;
+	font-size: 1.15rem;
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: -0.02em;
+	color: var(--ink);
 }
 
-div#footer a {
-	color: #80a0b0;
+/* Self in author lists */
+.publications-list u {
+	text-decoration: none;
+	font-weight: 600;
+	color: var(--ink);
 }
 
-div#footer-text {
-	float: left;
-	padding-bottom: 8px;
+/* Venue and semester labels */
+.publications-list span[title] {
+	font: 450 0.78rem/1.4 var(--f-mono);
+	letter-spacing: 0.02em;
+	color: var(--ink-3);
+}
+.publications-list span[title] strong {
+	font-weight: 500;
+	color: var(--ink);
 }
 
-ul,
-ol,
-dl {
-	margin-top: 0.2em;
-	padding-top: 0;
-	margin-bottom: 0.8em;
+/* Award badge (inline style sets only the colour) */
+.publications-list b[style] {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: 6px;
+	padding: 4px 9px;
+	border-radius: 999px;
+	background: var(--award-soft);
+	font: 500 0.66rem/1 var(--f-mono);
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	vertical-align: 0.1em;
+	white-space: nowrap;
+}
+.publications-list b[style]::before { content: "★"; font-size: 1.05em; }
+
+/* Mono pill links: paper, code, video... */
+a.pub-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	margin: 6px 4px 0 0;
+	padding: 5px 11px;
+	border: 1px solid var(--line-2);
+	border-radius: 999px;
+	background: none;
+	font: 450 0.68rem/1 var(--f-mono);
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--ink-2);
+	vertical-align: middle;
+}
+a.pub-link:hover, a.pub-link:focus-visible {
+	color: var(--on-accent);
+	background: var(--accent);
+	border-color: var(--accent);
+}
+a.pub-link i { font-size: 0.95em; color: inherit; }
+
+a.coauthor { color: inherit; font-weight: inherit; }
+a.coauthor:hover { color: var(--accent); }
+
+/* Contact */
+.publications-list i.fas { margin-right: 6px; color: var(--ink-3); }
+.contact-dot { margin: 0 10px; color: var(--ink-3); }
+
+/* ---------- Publication topic tabs (CSS only) ---------- */
+.tabset > input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	pointer-events: none;
+}
+.tabset > label {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	margin: 0 6px 10px 0;
+	padding: 6px 15px;
+	border: 1px solid var(--line-2);
+	border-radius: 999px;
+	font-size: 0.88rem;
+	font-weight: 450;
+	color: var(--ink-2);
+	cursor: pointer;
+	user-select: none;
+	transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+}
+.tabset > label:hover { color: var(--ink); border-color: var(--ink); }
+.tabset > input:checked + label { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.tabset > input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tabset > p { margin: 0 0 12px; }
+
+/* Selected by id, matched by whole word; browsers without :has() show every topic. */
+.tabset:has(#tab2:checked) .publication:not([data-categories~="os"]),
+.tabset:has(#tab3:checked) .publication:not([data-categories~="pl"]),
+.tabset:has(#tab4:checked) .publication:not([data-categories~="qc"]),
+.tabset:has(#tab5:checked) .publication:not([data-categories~="theory"]) { display: none; }
+
+/* ---------- Small screens: sidebar on top ---------- */
+@media (max-width: 760px) {
+	table#tlayout tr { flex-direction: column; align-items: stretch; }
+	#layout-menu {
+		position: static;
+		flex: none;
+		min-height: 0;
+		padding: 28px var(--gutter) 20px;
+		border-right: 0;
+		border-bottom: 1px solid var(--line);
+		white-space: normal;
+	}
+	div.menu-category { margin-bottom: 12px; }
+	div.menu-item { display: inline-block; margin-right: 18px; }
+	div.menu-item:last-child { display: block; margin-top: 12px; padding-top: 12px; }
+	#layout-content { padding: 36px var(--gutter) 72px; }
+	h2 { margin-top: 48px; }
 }
 
-dt {
-	margin-top: 0.5em;
-	margin-bottom: 0;
-}
-
-dl {
-	margin-left: 20px;
-}
-
-dd {
-	color: #222222;
-}
-
-dd>*:first-child {
-	margin-top: 0;
-}
-
-ul {
-	list-style-position: outside;
-	list-style-type: none;
-	padding-left: 0;
-}
-
-
-ol {
-	list-style-position: outside;
-	list-style-type: decimal;
-}
-
-li p,
-dd p {
-	margin-bottom: 0.3em;
-}
-
-
-ol ol {
-	list-style-type: lower-alpha;
-}
-
-ol ol ol {
-	list-style-type: lower-roman;
-}
-
-p+div.codeblock {
-	margin-top: -0.6em;
-}
-
-div.codeblock,
-div.infoblock {
-	margin-right: 0%;
-	margin-top: 1.2em;
-	margin-bottom: 1.3em;
-}
-
-div.blocktitle {
-	font-weight: bold;
-	color: #cd7b62;
-	margin-top: 1.2em;
-	margin-bottom: 0.1em;
-}
-
-div.blockcontent {
-	border: 1px solid silver;
-	padding: 0.3em 0.5em;
-}
-
-div.infoblock>div.blockcontent {
-	background: #ffffee;
-}
-
-div.blockcontent p+ul,
-div.blockcontent p+ol {
-	margin-top: 0.4em;
-}
-
-div.infoblock p {
-	margin-bottom: 0em;
-}
-
-div.infoblock li p,
-div.infoblock dd p {
-	margin-bottom: 0.5em;
-}
-
-div.infoblock p+p {
-	margin-top: 0.8em;
-}
-
-div.codeblock>div.blockcontent {
-	background: #f6f6f6;
-}
-
-span.pycommand {
-	color: #000070;
-}
-
-span.statement {
-	color: #008800;
-}
-
-span.builtin {
-	color: #000088;
-}
-
-span.special {
-	color: #990000;
-}
-
-span.operator {
-	color: #880000;
-}
-
-span.error {
-	color: #aa0000;
-}
-
-span.comment,
-span.comment>*,
-span.string,
-span.string>* {
-	color: #606060;
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition: none !important; }
 }
 
 @media print {
-	#layout-menu {
-		display: none;
-	}
-
-}
-
-#fwtitle {
-	margin: 2px;
-}
-
-#fwtitle #toptitle {
-	padding-left: 0.5em;
-	margin-bottom: 0.5em;
-}
-
-#layout-content h1:first-child,
-#layout-content h2:first-child,
-#layout-content h3:first-child {
-	margin-top: 0;
-}
-
-div#toptitle h1,
-#layout-content div#toptitle h1 {
-	margin-bottom: 0.0em;
-	padding-bottom: 0.1em;
-	padding-top: 0;
-	margin-top: 0.5em;
-	border-bottom: none;
-}
-
-img.eq {
-	padding: 0;
-	padding-left: 0.1em;
-	padding-right: 0.1em;
-	margin: 0;
-}
-
-img.eqwl {
-	padding-left: 2em;
-	padding-top: 0.6em;
-	padding-bottom: 0.2em;
-	margin: 0;
-}
-
-table {
-	border: 2px solid black;
-	border-collapse: collapse;
-}
-
-td {
-	padding: 20px;
-	padding-left: 0.5em;
-	padding-right: 0.5em;
-	text-align: center;
-	border: 1px solid gray;
-}
-
-table+table {
-	margin-top: 1em;
-}
-
-tr.heading {
-	font-weight: bold;
-	border-bottom: 2px solid black;
-}
-
-img {
-	border: none;
-}
-
-i {
-	color: gray;
-}
-
-table.imgtable,
-table.imgtable td {
-	border: none;
-	text-align: left;
-}
-
-li {
-	/* margin-top: -0.2em; */
-	/* margin-bottom: 0.6em; */
-}
-
-.tabset .publication {
-	display: none;
-	margin-bottom: 1.5em;
-}
-
-.tabset > input:first-child:checked ~ .publications-list .publication {
-	display: block;
-}
-
-.tabset > input:nth-child(3):checked ~ .publications-list .publication[data-categories*="os"] {
-	display: block;
-}
-
-.tabset > input:nth-child(5):checked ~ .publications-list .publication[data-categories*="pl"] {
-	display: block;
-}
-
-.tabset > input:nth-child(7):checked ~ .publications-list .publication[data-categories*="qc"] {
-	display: block;
-}
-
-.tabset > input:nth-child(9):checked ~ .publications-list .publication[data-categories*="theory"] {
-	display: block;
-}
-
-.tabset>label {
-	padding: 5px 10px;
-	margin-right: 6px;
-	border-radius: 25px;
-	cursor: pointer;
-	font-weight: 600;
-	font-size: 14px;
-	font-family: 'Roboto Condensed', "Open Sans", sans-serif;
-	background: var(--border-color);
-	color: var(--text-light);
-	transition: all 0.3s ease;
-	border: none;
-	display: inline-block;
-}
-
-.tabset>label::after {
-	content: "";
-	display: none;
-}
-
-.tabset>label:hover,
-.tabset>input:focus+label {
-	background: var(--secondary-color);
-	color: white;
-	transform: translateY(-2px);
-}
-
-
-.tabset > input:checked + label {
-    background: var(--primary-color);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px var(--shadow);
-}
-.publications-list {
-	padding: 20px;
-	/* border-top: 3px solid var(--accent-color); */
-	background: var(--background);
-	border-radius: 8px;
-	list-style-position: outside;
-	list-style-type: none;
-	margin-top: 8px;
-}
-
-.tabset>input[type="radio"] {
-	position: absolute;
-	left: -200vw;
-}
-
-/* Publication link styling */
-.pub-link {
-	font-size: 11px;
-	color: #757575;
-	text-decoration: none;
-	background-color: #f5f5f5;
-	padding: 1px 4px;
-	border-radius: 8px;
-	display: inline-block;
-	border: 1px solid #e0e0e0;
-	transition: all 0.2s ease;
-	margin-right: 2px;
-}
-
-.pub-link:hover {
-	color: var(--primary-color);
-	text-decoration: none;
-	background-color: #e8f0fe;
-	border-color: var(--primary-color);
-}
-
-.pub-link i {
-	margin-right: 3px;
-}
-
-/* Publication link dots styling */
-.publink-dots {
-	margin-left: 5px;
-	margin-right: 5px;
-	color: #757575;
-}
-
-/* Make academicons white in sidebar menu */
-.menu-item .ai {
-	color: white;
-}
-
-/* Make text and dots white in sidebar menu */
-.menu-item span {
-	color: white;
-}
-
-.menu-item {
-	color: white;
-}
-
-/* Contact section dots styling */
-.contact-dot {
-	margin-left: 10px;
-	margin-right: 10px;
+	#layout-menu { display: none; }
+	#layout-content { padding: 0; }
 }
